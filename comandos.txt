@@ -1,0 +1,40 @@
+    1  # intalar act
+    2  curl -O https://raw.githubusercontent.com/nektos/act/master/install.sh
+    3  sudo bash install.sh
+    4  sudo mv ./bin/act /usr/local/bin/act
+    5  act --version
+
+    6  mkdir meu-projeto-ci
+    7  cd meu-projeto-ci
+    8  git init
+    9  echo "# Meu Projeto CI" > README.md
+   10  git add .
+   11  git commit -m "commit inicial"
+   12  mkdir -p .github/workflows
+   13  docker --version
+   14  act --version
+   15  nano .github/workflows/01-hello-local.yml
+   16  act -l
+   17  act -W .github/workflows/01-hello-local.yml | grep "Iniciando\|Finalizado"
+   18  nano .github/workflows/02-pipeline-principal.yml
+   19  act -n
+   20  act -l --no-interactive
+   21  act -l
+   22  nano .github/workflows/02-pipeline-principal.yml
+   23  act -n
+   24  act -1
+   25  act -W .github/workflows/02-pipeline-principal.yml -P ubuntu-latest=node:slim
+   26  act -j scan-de-seguranca
+   27  testes-unitarios | Rodando testes unitários...
+   28  scan-de-seguranca | Procurando vulnerabilidades...
+   29  act -j scan-de-seguranca
+   30  git init
+   31  git add .
+   32  git commit -m "primeiro commit"
+   33  act
+   34  git config --global user.name "Maria Eduarda"
+   35  git config --global user.email "maria.ssoares@aluno.impacta.edu.br"
+   36  git commit -m "primeiro commit"
+   37  act -W .github/workflows/02-pipeline-principal.yml -P ubuntu-latest=node:slim
+   38  act -j scan-de-seguranca
+   39  history 50 > comandos.txt
